@@ -8,7 +8,7 @@ services:
       - "8080:8080"
     environment:
       # 管理员 token（公网部署务必改掉）
-      ADMIN_TOKEN: "${ADMIN_TOKEN:-727828mkW!}"
+      ADMIN_TOKEN: "${ADMIN_TOKEN:-change-me-admin-token}"
       # 调度
       REFRESH_SECONDS: "60"
       BATCH_SIZE: "2000"
