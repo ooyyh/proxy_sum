@@ -1,0 +1,34 @@
+services:
+  proxy_sum:
+    build: .
+    image: proxy_sum:latest
+    container_name: proxy_sum
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      # 管理员 token（公网部署务必改掉）
+      ADMIN_TOKEN: "${ADMIN_TOKEN:-727828mkW!}"
+      # 调度
+      REFRESH_SECONDS: "60"
+      BATCH_SIZE: "2000"
+      CONCURRENCY: "300"
+      TIMEOUT_SEC: "4"
+      FETCH_EVERY: "6"
+      CLASSIFY: "1"
+      # 池
+      ALIVE_TTL_HOURS: "12"
+      JUNK_TTL_HOURS: "12"
+      ALIVE_TOLERANCE: "3"
+      MAX_ALIVE: "5000"
+      MAX_JUNK: "5000"
+      # 反向代理后启用 secure cookie
+      COOKIE_SECURE: "0"
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
